@@ -20,6 +20,11 @@ def train(args, checkpoint_path=None):
     max_rollout_length = 96 * args['num_days_per_episodes']
     num_on_policy_iters = (365 * args['num_years'] // args['num_days_per_episodes'] -
                            args['num_init_random_rollouts']) // args['num_days_on_policy']
+    max_iterations = args.get('max_iterations')
+    if max_iterations is not None:
+        if max_iterations < 1:
+            raise ValueError('--max_iterations must be at least 1')
+        num_on_policy_iters = min(num_on_policy_iters, max_iterations)
 
     if args['new_log_dir']:
         if args['adaptive_sampling']:
@@ -186,12 +191,15 @@ def train(args, checkpoint_path=None):
     logger.log("Training finished")
     
     """ ------------------- Postprocessing data ------------------- """
-    logger.log("Postprocessing data...")
-    postprocessing_data(log_dir=log_dir, 
-                        num_years=args['num_years'],
-                        temperature_center=args['temp_center'],
-                        tolerance=args['temp_tolerance'])
-    logger.log("Done")
+    if args.get('skip_postprocessing', False):
+        logger.log("Skipping postprocessing as requested.")
+    else:
+        logger.log("Postprocessing data...")
+        postprocessing_data(log_dir=log_dir,
+                            num_years=args['num_years'],
+                            temperature_center=args['temp_center'],
+                            tolerance=args['temp_tolerance'])
+        logger.log("Done")
 
     if checkpoint_path:
         agent.save_checkpoint(checkpoint_path)
@@ -239,6 +247,10 @@ def make_parser():
     parser.add_argument('--start_steps', default=10000, type=int, 
                         help='step index after which the actors and critics will be updated when training the cem_rl policy')
     parser.add_argument('--max_steps', default=1000000, type=int, help='maximum number of iteration steps when training the cem_rl policy')
+    parser.add_argument('--max_iterations', default=None, type=int,
+                        help='optional maximum number of on-policy iterations; defaults to the full schedule')
+    parser.add_argument('--skip_postprocessing', dest='skip_postprocessing', action='store_true',
+                        help='skip final full-year result postprocessing (useful for partial benchmarks)')
     parser.add_argument('--mem_size', default=100000, type=int)
     parser.add_argument('--n_noisy', default=0, type=int, help='number of noisy actors')
     parser.add_argument('--n_eval', default=10, type=int, 

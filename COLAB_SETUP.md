@@ -78,6 +78,11 @@ Run the cells in order. The notebook will:
 7. run import, GPU, weather-file, and RL-patch checks;
 8. run a deliberately small MBRL-MC smoke test.
 
+After the required smoke test, the notebook also contains an optional formal
+two-iteration benchmark. It keeps the repository's formal training parameters
+but adds `--max_iterations 2 --skip_postprocessing`. This benchmark can take
+hours and is not part of the normal run-all path.
+
 ## 3. Storage policy
 
 Train in `/content`, which is local to the Colab VM and faster than a mounted
@@ -100,6 +105,9 @@ Do not proceed to the full experiment unless all of these are true:
 - the smoke test ends with `EnergyPlus Completed Successfully`;
 - there are no Severe or Fatal EnergyPlus errors;
 - a formal-sized two-iteration benchmark fits the available runtime budget.
+
+The benchmark is a timing experiment, not a final paper result: it covers the
+65 initial random days plus two 10-day on-policy iterations, not two full years.
 
 ## 5. Important distinction
 
