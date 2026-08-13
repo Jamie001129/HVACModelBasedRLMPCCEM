@@ -9,6 +9,10 @@ separate, temporary Linux virtual machine.
 - The original software stack uses Python 3.8 and PyTorch 1.8. Colab's current
   system Python is newer, so the notebook creates an isolated Python 3.8
   environment and invokes its interpreter explicitly.
+- TensorBoard 2.5 requires the repository's pinned `protobuf==3.20.3`; newer
+  protobuf releases fail while importing TensorBoard's generated descriptors.
+- Training commands set `MPLBACKEND=Agg` because the isolated environment does
+  not use Colab's interactive Matplotlib backend.
 - EnergyPlus runs on the CPU. The GPU accelerates PyTorch model and policy
   training only. Benchmark before assuming that an A100 will reduce total
   runtime proportionally.
@@ -82,6 +86,8 @@ Avoid running EnergyPlus directly in Drive because it creates many small files.
 
 The repository ignores `results/`, `run_logs/`, and generated `init_mpc/` data.
 These outputs must be archived separately if they need to persist.
+The sampler creates `init_mpc/` automatically before writing its generated
+initial-state and initial-action CSV files.
 
 ## 4. Readiness criteria
 

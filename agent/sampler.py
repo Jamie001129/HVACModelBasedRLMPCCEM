@@ -30,7 +30,7 @@ class Sampler:
         
 
     def sample(self, policy: BaseAgent, num_rollouts, max_rollout_length):
-        
+        os.makedirs('init_mpc', exist_ok=True)
         dataset = EpisodicHistoryDataset(window_length=self.window_length)
 
         for _ in range(num_rollouts):
