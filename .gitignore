@@ -1,0 +1,45 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Experiment outputs
+results/
+run_logs/
+
+# Generated initialization data
+init_mpc/
+
+# Generated outdoor-temperature data
+outdoor_temp_extract/original_outdoor_temp_*.csv
+outdoor_temp_extract/interpolated_outdoor_temp_*.csv
+
+# EnergyPlus runtime outputs
+eplusout.*
+eplusmtr.*
+sqlite.err
+readvars.audit
+
+# Logs and temporary files
+*.log
+*.pid
+*.tmp
+*.bak
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/

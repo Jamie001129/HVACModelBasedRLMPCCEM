@@ -1,4 +1,5 @@
 import numpy as np
+import time
 
 from torchlib.deep_rl import BaseAgent
 from gym_energyplus import make_env, ALL_CITIES

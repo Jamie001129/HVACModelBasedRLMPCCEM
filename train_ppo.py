@@ -3,6 +3,7 @@ Test Vanilla PG on standard environment, where state is (ob_dim) and action is c
 """
 
 import os
+import time
 
 os.environ['CUDA'] = 'False'
 

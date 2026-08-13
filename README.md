@@ -23,34 +23,34 @@ Before training, the city weather file information in ```.bashrc``` should be ch
 
 To train MBRL-MC, run
 ```train
-python train_model_based.py --city SF --mpc_horizon 5 --num_days_on_policy 10 --training_epochs 50 --num_years 2 --algorithm cem_rl --n_grad 5 --max_steps 19200 --start_steps 2000 --n_episode 960 --verbose
+python train_model_based.py --city SF --mpc_horizon 5 --num_days_on_policy 10 --model_training_epochs 50 --num_years 2 --algorithm cem_rl --n_grad 5 --max_steps 19200 --start_steps 2000 --n_episodes 960 --new_log_dir --verbose
 ```
 
 To train the model-based RL with random shooting, run
 
 ```train
-python train_model_based.py --city SF --mpc_horizon 5 --num_days_on_policy 10 --training_epochs 50 --num_years 2 --algorithm random_shooting --n_grad 5 --max_steps 19200 --start_steps 2000 --n_episode 960 --verbose
+python train_model_based.py --city SF --mpc_horizon 5 --num_days_on_policy 10 --model_training_epochs 50 --num_years 2 --algorithm random_shooting --n_grad 5 --max_steps 19200 --start_steps 2000 --n_episodes 960 --new_log_dir --verbose
 ```
 
 To train the model-based RL with imitation learning, run
 
 ```train
-python train_model_based.py --city SF --mpc_horizon 5 --num_days_on_policy 10 --training_epochs 50 --num_years 2 --algorithm imitation_learning --n_grad 5 --max_steps 19200 --start_steps 2000 --n_episode 960 --verbose
+python train_model_based.py --city SF --mpc_horizon 5 --num_days_on_policy 10 --model_training_epochs 50 --policy_training_epochs 50 --num_years 2 --algorithm imitation_learning --n_grad 5 --max_steps 19200 --start_steps 2000 --n_episodes 960 --new_log_dir --verbose
 ```
 
 To train the PPO algorithm, run 
 ```train
-python train_ppo.py --city SF
+python train_ppo.py --city SF --new_log_dir
 ```
 
 To run the PID, run
 ```train
-python train_pid.py --city SF
+python train_pid.py --city SF --new_log_dir
 ```
 
 The file ```.vscode/launch.json``` also shows the above training configurations. 
 
-All the results will be saved in ```results``` folder. 
+All the results will be saved in the ```results``` folder. Existing result directories are never overwritten. Use ```--new_log_dir``` (as in the commands above) to create a timestamped directory for every run.
 
 ## After Training 
 

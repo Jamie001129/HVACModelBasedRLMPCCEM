@@ -5,7 +5,6 @@ current step and previous step. We use the same action within the same control s
 """
 
 import os
-import shutil
 from collections import deque
 
 import gym.spaces as spaces
@@ -232,8 +231,11 @@ class Monitor(CostFnWrapper):
     def __init__(self, env, log_dir):
         super(Monitor, self).__init__(env=env)
         assert log_dir is not None, "log_dir can't be None"
-        if os.path.isdir(log_dir):
-            shutil.rmtree(log_dir)
+        if os.path.exists(log_dir):
+            raise FileExistsError(
+                "Log directory already exists and will not be overwritten: {}. "
+                "Choose a different --log_dir or use --new_log_dir.".format(log_dir)
+            )
         self.log_dir = log_dir
         self.writer = SummaryWriter(log_dir=log_dir)
         self.global_step = 0
