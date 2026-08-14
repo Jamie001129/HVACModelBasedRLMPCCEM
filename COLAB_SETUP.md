@@ -89,6 +89,28 @@ Train in `/content`, which is local to the Colab VM and faster than a mounted
 Drive folder. Copy logs and selected results to Drive after a test completes.
 Avoid running EnergyPlus directly in Drive because it creates many small files.
 
+The optional formal benchmark creates the following persistent structure
+automatically; the user only needs the existing `My Drive/MBRLMC` folder:
+
+```text
+My Drive/MBRLMC/
+├── assets/
+│   └── EnergyPlus-9-2-0-patched-linux-x86_64.tar.gz
+└── benchmarks/
+    └── mbrlmc_sf_<UTC timestamp>/
+        ├── console.log
+        ├── metadata.txt
+        ├── status.txt
+        ├── last_sync_utc.txt
+        └── results/
+```
+
+The training process still writes to fast local storage. Console output is
+flushed to Drive line by line, and local results are synchronized to Drive
+every 60 seconds plus once on normal exit or manual interruption. If Colab
+deletes the VM abruptly, the most recent synchronization interval can still be
+lost, but earlier logs and completed-iteration rows remain persistent.
+
 The repository ignores `results/`, `run_logs/`, and generated `init_mpc/` data.
 These outputs must be archived separately if they need to persist.
 The sampler creates `init_mpc/` automatically before writing its generated
